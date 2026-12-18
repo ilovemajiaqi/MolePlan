@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="MolePlan logo"/>
+<img src="docs/logo.png?v=2" width="88" alt="MolePlan logo"/>
 
 # 分子计划 MolePlan
 
@@ -17,7 +17,7 @@
 
 </div>
 
-<img src="docs/hero.jpg" alt="MolePlan 三端预览" width="100%"/>
+<img src="docs/hero.jpg?v=2" alt="MolePlan 三端预览" width="100%"/>
 
 ## 🚀 在线体验（含演示账号）
 
