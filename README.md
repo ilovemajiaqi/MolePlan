@@ -25,9 +25,9 @@
 
 | 端 | 入口 | 演示账号 | 密码 | 权限 |
 |---|---|---|---|---|
-| **Web 端** | <https://1.92.90.5/app/> | `15628718177` | `6250dfbff670670c30a025660658457b` | 普通用户视角，全部功能可用 |
+| **Web 端** | <https://1.92.90.5/app/> | `15628718177` | `demo12345678` | 普通用户视角，全部功能可用 |
 | **App 端** | [下载 APK](#-下载安装) | 同一账号 | 同上 | 与 Web 端同一账号体系 |
-| **管理后台** | <https://1.92.90.5/admin/> | `demo_viewer` | `ViewOnly@2026` | **只读**（analyst 角色）：可浏览概览 / 用户 / 设备 / 运营分析，任何修改操作会被后端拒绝（403），密钥页仅显示打码值 |
+| **管理后台** | <https://1.92.90.5/admin/> | `demo_viewer` | `viewonly2026` | **只读**（analyst 角色）：可浏览概览 / 用户 / 设备 / 运营分析，任何修改操作会被后端拒绝（403），密钥页仅显示打码值 |
 
 > ⚠️ 这是演示环境，请勿在演示账号存放个人数据；后台演示号被刻意限制为只读。
 
@@ -88,6 +88,55 @@ flowchart LR
 - 移动端：Flutter 多 flavor（stable / beta / dev / vivo）
 - 管理后台：Vue 3 + Naive UI，内置角色体系——写接口对只读角色一律 403
 - 演示数据：服务端日更程序按 `(seed, 用户, 日历日)` 确定性生成，幂等推进，节奏贴合校园作息
+
+## 🤝 Agent 接入（Skill）
+
+MolePlan 官方 Agent Skill（薄壳，v5.4.0，MIT）：让 **ZCode / Claude Code 等 Agent 直接读写你的校园数据**——不是聊天套壳，是真实工具调用。
+
+**能力清单（13 个）**：
+`query_schedule` 查课表 · `query_tasks` / `create_task`（可撤销）/ `complete_task` 待办 · `query_notes` / `create_note` / `update_note` / `query_note_body` / `answer_from_notes` 笔记 · `query_assignments` 作业 · `query_laundry` 洗衣机位 · `open_water` / `close_water` 淋浴水阀（**需手机确认**）
+
+**三步上手**：
+
+```bash
+# 1️⃣ 下载 skill，放进 Agent 的 skills 目录
+curl -fsSL -o ~/.zcode/skills/moleplan/SKILL.md --create-dirs \
+  "https://raw.githubusercontent.com/ilovemajiaqi/MolePlan/main/skills/moleplan/SKILL.md"
+
+# 2️⃣ 在 MolePlan App「探索」页 →「Agent 接入」签发 token（mps_ 开头，30 天有效可撤销）
+
+# 3️⃣ 给 Agent 的环境变量
+export MOLEPLAN_SKILL_TOKEN=mps_xxxx
+export MOLEPLAN_BASE_URL=https://1.92.90.5      # 演示环境；自建后端填自己的地址
+```
+
+首次运行 Agent 会自动从 `${MOLEPLAN_BASE_URL}/api/skill/bootstrap` 拉取运行手册（能力参数、示例、确认流、错误码），并在本机建立你的档案（姓名/年级/宿舍楼，**只存手机不上传**）。
+
+### 🔗 复制即用：给 Agent 的快捷提示词
+
+装好 skill 后，把下面这段直接发给你的 Agent：
+
+```text
+把 MolePlan 当作我的校园数据源使用。现在帮我：
+1. 查我今天的课和还没完成的待办；
+2. 把「周五 21:00 前交操作系统大作业」建成一条重要待办；
+3. 把这次对话的要点存成一枚笔记；
+4. 看看现在宿舍楼里还有哪些空闲洗衣机位。
+完成后用一句话汇报。
+```
+
+如果 Agent 没有 skill 机制、只有 HTTP 能力，用这段系统提示词让它直接调 API：
+
+```text
+你可以调用 MolePlan API。
+BASE = https://1.92.90.5，鉴权头 = Authorization: Bearer $MOLEPLAN_SKILL_TOKEN。
+先 GET {BASE}/api/skill/capabilities 拿能力清单与参数说明，
+再 POST {BASE}/api/skill/capabilities/{name} 执行，正文为 JSON 参数。
+可用能力：query_schedule / query_tasks / query_notes / answer_from_notes /
+query_assignments / query_laundry / create_task（可撤销）/ complete_task /
+create_note / update_note / query_note_body / open_water（需手机确认）/ close_water。
+笔记正文保存在手机端，服务端只存摘要；不确定的参数先问用户，不要编造。
+```
 
 ## 📥 下载安装
 
