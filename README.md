@@ -14,7 +14,7 @@ A campus study assistant for college students: schedule, notes, pomodoro, AI age
 | **App 端** | [Releases 下载 v4.5.0](https://github.com/ilovemajiaqi/MolePlan/releases/latest) | 同上 | 同上 | 同一账号体系，扫码或手机号登录即可 |
 | **管理后台** | <https://1.92.90.5/admin/> | `demo_viewer` | `ViewOnly@2026` | **只读**账号（analyst 角色）：可浏览概览/用户/设备/运营分析，任何修改操作会被后端拒绝（403） |
 
-> 演示数据（313 个虚拟校内用户的课表、作息、笔记、番茄钟与埋点）由服务端内置的日更程序持续生成，行为节奏贴近真实校园产品。请不要在演示账号存放个人数据。
+> 演示数据（312 个虚拟校内用户的课表、作息、笔记、番茄钟与埋点）由服务端内置的日更程序持续生成，行为节奏贴近真实校园产品。请不要在演示账号存放个人数据。
 
 ## App 下载
 
