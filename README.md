@@ -64,17 +64,17 @@
 ```mermaid
 flowchart LR
     subgraph clients["客户端"]
-        A["📱 Flutter App\n(Android · 多 flavor)"]
+        A["📱 Flutter App<br/>(Android · 多 flavor)"]
         B["🖥 Vue 3 用户 Web"]
     end
     subgraph adminc["管理端"]
-        C["🛠 Vue 3 管理后台\n(admin / ops 可写\nanalyst / support / finance 只读)"]
+        C["🛠 Vue 3 管理后台<br/>(admin / ops 可写<br/>analyst / support / finance 只读)"]
     end
     subgraph server["服务端"]
-        D["FastAPI 统一后端\nJWT · PBKDF2 · 注册码\n设备会话 · Token 计量 · 审计日志"]
-        E["Agent Runtime\n沙箱工具执行 · SSE 流式"]
+        D["FastAPI 统一后端<br/>JWT · PBKDF2 · 注册码<br/>设备会话 · Token 计量 · 审计日志"]
+        E["Agent Runtime<br/>沙箱工具执行 · SSE 流式"]
         DB[("PostgreSQL 16")]
-        LLM["🔮 LLM 上游\n可配置多家"]
+        LLM["🔮 LLM 上游<br/>可配置多家"]
     end
     A --> D
     B --> D
